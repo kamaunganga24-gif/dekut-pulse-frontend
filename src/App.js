@@ -6,10 +6,10 @@ export default function App() {
   const [points, setPoints] = useState(150);
   const [message, setMessage] = useState('');
 
-  // Simulated scan function for testing
+  // Simulated scan function pointing to the live Render backend
   const handleSimulatedScan = async () => {
     try {
-      const response = await axios.post('http://localhost:5000/api/attendance/check-in', {
+      const response = await axios.post('https://dekut-pulse-api.onrender.com/api/attendance/check-in', {
         user_id: 1, // Test user ID
         event_id: 1, // Test event ID
         qr_timestamp: Date.now()
